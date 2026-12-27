@@ -1,8 +1,4 @@
-// =============================================
-// JIKAN — COMPLETE GAME SCRIPT
-// =============================================
 
-// DOM ELEMENTS
 const digits = document.querySelectorAll(".digit");
 const form = document.querySelector(".guess-form");
 const input = document.getElementById("guess");
@@ -26,12 +22,10 @@ const rulesCloseButton = document.getElementById("rulesCloseButton");
 
 const favicon = document.getElementById("favicon");
 
-// CONFIGURATION
 const MAX_SCORE = 1400;
 const MAX_HINTS = 14;
 const POINT_PENALTY = 15;
 
-// GAME STATE
 let outcome = "";
 let secretDate = "";
 let lastGuess = "";
@@ -64,9 +58,6 @@ let popupTimer = null;
 
 popupShareButton.hidden = false;
 
-// =============================================
-// SYMBOLS
-// =============================================
 
 const symbols = [
   "✦",
@@ -96,9 +87,6 @@ function getRandomItem(array) {
   return array[Math.floor(Math.random() * array.length)];
 }
 
-// =============================================
-// ANIMATED FAVICON
-// =============================================
 
 let faviconIndex = 0;
 
@@ -135,17 +123,11 @@ updateFavicon();
 
 const faviconInterval = setInterval(updateFavicon, 500);
 
-// =============================================
-// DISABLE CONTEXT MENU
-// =============================================
 
 document.addEventListener("contextmenu", (event) => {
   event.preventDefault();
 });
 
-// =============================================
-// RULES POPUP
-// =============================================
 
 rulesButton.addEventListener("click", () => {
   if (!rulesPopup.open) rulesPopup.showModal();
@@ -155,9 +137,6 @@ rulesCloseButton.addEventListener("click", () => {
   rulesPopup.close();
 });
 
-// =============================================
-// GAME MESSAGES
-// =============================================
 
 const gameOverTitles = [
   "Oops!",
@@ -243,9 +222,6 @@ function getScorePraise() {
   return " You made it just in time!";
 }
 
-// =============================================
-// DATE FUNCTIONS
-// =============================================
 
 function getTodayKey() {
   const now = new Date();
@@ -302,9 +278,6 @@ function getSegmentName(index) {
   return "year";
 }
 
-// =============================================
-// COOKIE MANAGEMENT
-// =============================================
 
 function getCookie(name) {
   const cookies = document.cookie.split(";");
@@ -390,22 +363,15 @@ function loadGameState() {
       };
     }
   } catch (error) {
-    // Ignore invalid or corrupted saved game data.
   }
 }
 
-// =============================================
-// STATISTICS
-// =============================================
 
 function updateStats() {
   scoreDisplay.textContent = score;
   attemptsDisplay.textContent = attempts;
 }
 
-// =============================================
-// TIMER MANAGEMENT
-// =============================================
 
 function stopScrambling() {
   timers.forEach((timer) => clearTimeout(timer));
@@ -448,9 +414,6 @@ function clearAllDigitAnimations() {
   animatingDigits.clear();
 }
 
-// =============================================
-// HINT SYSTEM
-// =============================================
 
 function scrambleHint(hint) {
   return Array.from(hint)
@@ -458,7 +421,6 @@ function scrambleHint(hint) {
     .join("");
 }
 
-// Check whether a hint's tag is still eligible.
 
 function isHintEligible(hint) {
   if (hint.tag === "day" && lockedSegments.day) return false;
@@ -470,10 +432,6 @@ function isHintEligible(hint) {
   return true;
 }
 
-// Get normal and alternate hints.
-// Normal hints always have priority.
-// Alternate hints replace filtered main hints.
-// If there still aren't enough, filtered hints are reused.
 
 function getAvailableHints() {
   const availableAlternates = alternateHints.filter(isHintEligible);
@@ -488,8 +446,6 @@ function getAvailableHints() {
 
   const availableHints = [];
 
-  // First, use eligible main hints and replace filtered
-  // main hints with eligible alternate hints.
   for (const hint of hints) {
     if (isHintEligible(hint)) {
       availableHints.push(hint);
@@ -501,7 +457,6 @@ function getAvailableHints() {
     if (availableHints.length === MAX_HINTS) break;
   }
 
-  // Fill remaining spaces with unused eligible alternates.
   while (
     availableHints.length < MAX_HINTS &&
     alternateIndex < availableAlternates.length
@@ -510,7 +465,6 @@ function getAvailableHints() {
     alternateIndex++;
   }
 
-  // If there still aren't enough hints, reuse filtered main hints.
   while (
     availableHints.length < MAX_HINTS &&
     filteredMainIndex < filteredMainHints.length
@@ -519,7 +473,6 @@ function getAvailableHints() {
     filteredMainIndex++;
   }
 
-  // Finally, reuse filtered alternate hints if necessary.
   while (
     availableHints.length < MAX_HINTS &&
     filteredAlternateIndex < filteredAlternateHints.length
@@ -531,8 +484,6 @@ function getAvailableHints() {
   return availableHints;
 }
 
-// Check that the JSON contains enough eligible hints
-// for every possible combination of unlocked segments.
 
 function validateHintCoverage() {
   const originalSegments = { ...lockedSegments };
@@ -568,7 +519,6 @@ function validateHintCoverage() {
   lockedSegments = originalSegments;
 }
 
-// Render exactly 14 hints.
 
 function renderHints() {
   stopHintScrambling();
@@ -624,9 +574,6 @@ function renderHints() {
   }
 }
 
-// =============================================
-// DIGIT ANIMATIONS
-// =============================================
 
 function animateDigit(index, delay = 0) {
   cancelDigitAnimation(index);
@@ -684,9 +631,6 @@ function animateSegment(start, end) {
   }
 }
 
-// =============================================
-// LOCK CORRECT SEGMENTS
-// =============================================
 
 function lockCorrectSegments(guess) {
   const segments = [
@@ -711,9 +655,6 @@ function lockCorrectSegments(guess) {
   });
 }
 
-// =============================================
-// DIGIT SCRAMBLING
-// =============================================
 
 function startScrambling() {
   if (revealed || gameOver) return;
@@ -754,9 +695,6 @@ function startScrambling() {
   });
 }
 
-// =============================================
-// REVEAL DATE — WIN
-// =============================================
 
 function revealDate() {
   revealed = true;
@@ -765,7 +703,6 @@ function revealDate() {
   stopHintScrambling();
   clearAllDigitAnimations();
 
-  // All digits turn green together.
   digits.forEach((digit) => {
     digit.classList.remove("wrong", "correct", "loser");
     digit.classList.add("winner");
@@ -776,9 +713,6 @@ function revealDate() {
   });
 }
 
-// =============================================
-// REVEAL DATE — LOSS
-// =============================================
 
 function showLosingDigits() {
   revealed = true;
@@ -795,9 +729,6 @@ function showLosingDigits() {
   });
 }
 
-// =============================================
-// INCORRECT GUESS
-// =============================================
 
 function wrongGuess(keepRed = false, guess = "") {
   stopScrambling();
@@ -870,9 +801,6 @@ function wrongGuess(keepRed = false, guess = "") {
   }, 400);
 }
 
-// =============================================
-// POPUPS
-// =============================================
 
 function showPopup(title, message) {
   popupTitle.textContent = title;
@@ -892,9 +820,6 @@ popupButton.addEventListener("click", () => {
   popup.close();
 });
 
-// =============================================
-// WINNING POPUP
-// =============================================
 
 function showWinningPopup() {
   const result = getWinningMessage();
@@ -909,9 +834,6 @@ function showWinningPopup() {
   );
 }
 
-// =============================================
-// SHARING
-// =============================================
 
 popupShareButton.addEventListener("click", async () => {
   const shareMessage =
@@ -943,9 +865,6 @@ popupShareButton.addEventListener("click", async () => {
   }
 });
 
-// =============================================
-// GAME COMPLETION
-// =============================================
 
 function disableGame() {
   gameOver = true;
@@ -989,7 +908,6 @@ function winGame() {
 
   outcome = "won";
 
-  // All three segments are now unlocked.
   lockedSegments = {
     day: true,
     month: true,
@@ -1011,9 +929,6 @@ function winGame() {
   showWinningPopup();
 }
 
-// =============================================
-// LOAD SECRET DATE AND HINTS
-// =============================================
 
 async function loadSecretDate() {
   try {
@@ -1058,19 +973,13 @@ async function loadSecretDate() {
     hints = loadedHints;
     alternateHints = loadedAlternateHints;
 
-    // Restore saved game progress.
     loadGameState();
 
-    // Check that all possible segment combinations
-    // have enough eligible hints.
     validateHintCoverage();
 
     updateStats();
     renderHints();
 
-    // =========================================
-    // RESTORE COMPLETED GAME
-    // =========================================
 
     if (gameOver || score <= 0) {
       gameOver = true;
@@ -1130,9 +1039,6 @@ async function loadSecretDate() {
   }
 }
 
-// =============================================
-// GUESS SUBMISSION
-// =============================================
 
 form.addEventListener("submit", (event) => {
   event.preventDefault();
@@ -1150,34 +1056,27 @@ form.addEventListener("submit", (event) => {
   attempts++;
   lastGuess = guess;
 
-  // Check for a completely correct date.
   if (guess === secretDate) {
     winGame();
     return;
   }
 
-  // Lock any correctly guessed segments.
   lockCorrectSegments(guess);
 
-  // Deduct points.
   score = Math.max(0, score - POINT_PENALTY * attempts);
 
   updateStats();
 
-  // Check for loss.
   if (score === 0) {
     endGame();
     return;
   }
 
-  // If all three segments have been unlocked
-  // across multiple guesses, award the win.
   if (lockedSegments.day && lockedSegments.month && lockedSegments.year) {
     winGame();
     return;
   }
 
-  // Update hints after segment unlocking.
   renderHints();
 
   saveGameState();
@@ -1187,8 +1086,5 @@ form.addEventListener("submit", (event) => {
   input.value = "";
 });
 
-// =============================================
-// START GAME
-// =============================================
 
 loadSecretDate();
