@@ -1,0 +1,125 @@
+{
+  "date": "01/12/1941",
+
+  "hints": [
+    {
+      "hint": "This date occurred during a common year.",
+      "tag": "year"
+    },
+    {
+      "hint": "This date took place during the Golden Age of Hollywood.",
+      "tag": "misc"
+    },
+    {
+      "hint": "This date is closer to the end of the year than the beginning.",
+      "tag": "day"
+    },
+    {
+      "hint": "The day of the month is not a prime number.",
+      "tag": "day"
+    },
+    {
+      "hint": "This date falls within the first quarter of its month.",
+      "tag": "day"
+    },
+    {
+      "hint": "This date falls in the final month of the year.",
+      "tag": "month"
+    },
+    {
+      "hint": "In this year, the Liechtensteiner multinational company Hilti was founded.",
+      "tag": "year"
+    },
+    {
+      "hint": "In this year, Wonder Woman made her comic book debut.",
+      "tag": "year"
+    },
+    {
+      "hint": "In this year, Citizen Kane was released.",
+      "tag": "year"
+    },
+    {
+      "hint": "During this month, Japan declared war on the Allied powers.",
+      "tag": "month"
+    },
+    {
+      "hint": "On this date, Operation Crusader was underway.",
+      "tag": "day"
+    },
+    {
+      "hint": "When written numerically, both the DDMMYYYY and MMDDYYYY formats of this date are prime numbers.",
+      "tag": "misc"
+    },
+    {
+      "hint": "On this date, all U.S. pilots and aircraft operating in national airspace became subject to federal certification.",
+      "tag": "day"
+    },
+    {
+      "hint": "On this date, Fiorello La Guardia signed the order establishing the Civil Air Patrol.",
+      "tag": "day"
+    }
+  ],
+
+  "alternateHints": [
+    {
+      "hint": "On this date, Federico Faggin, Italian physicist and inventor was born in Vicenza, Italy",
+      "tag": "misc"
+    },
+    {
+      "hint": "This date was during the year of the Snake.",
+      "tag": "year"
+    },
+    {
+      "hint": "On this date, Paul Viardot, French violinist and composer, died at 84",
+      "tag": "misc"
+    },
+    {
+      "hint": "On this date, British cruiser HMS Dorsetshire forced the crew of the German submarine supply ship MV Python to scuttle their vessel.",
+      "tag": "misc"
+    },
+    {
+      "hint": "This date was on a Monday.",
+      "tag": "day"
+    },
+    {
+      "hint": "During the same month, Franklin D. Roosevelt gave his iconic 'Day of Infamy' speech.",
+      "tag": "month"
+    },
+    {
+      "hint": "During this year, Franklin D. Roosevelt approved an atomic program that would become the Manhattan Project.",
+      "tag": "year"
+    },
+    {
+      "hint": "During the same year, Tom and Jerry first appeared under their own names in the cartoon 'The Midnight Snack'.",
+      "tag": "year"
+    },
+    {
+      "hint": "This date occurred after the beginning of the Second World War.",
+      "tag": "misc"
+    },
+    {
+      "hint": "In this year, 'The Maltese Falcon' premiers in New York City.",
+      "tag": "year"
+    },
+    {
+      "hint": "This date occurred during a period when radio was a major source of news.",
+      "tag": "misc"
+    },
+    {
+      "hint": "In this month, American mobster Louis Buchalter is sentenced to death.",
+      "tag": "month"
+    },
+    {
+      "hint": "This date occurred before the invention of the transistor.",
+      "tag": "misc"
+    },
+    {
+      "hint": "On this date, The Battle of Pljevlja was fought in the Italian governorate of Montenegro.",
+      "tag": "misc"
+    },
+    {
+      "hint": "On this date, Karl Jäger wrote the Jäger Report, the most precise surviving document of the activities of an Einsatzkommando unit.",
+      "tag": "misc"
+    }
+  ]
+}
