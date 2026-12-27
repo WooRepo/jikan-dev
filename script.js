@@ -38,6 +38,7 @@ let attempts = 0;
 
 let hints = [];
 let alternateHints = [];
+let revealedHints = [];
 
 let lockedSegments = {
   day: false,
@@ -77,9 +78,21 @@ const symbols = [
   "⊙",
 ];
 
-window.addEventListener("load", () => {
-  rulesPopup.showModal();
-});
+
+// Open rules automatically when the page loads.
+
+function openRulesPopup() {
+  if (rulesPopup && !rulesPopup.open) {
+    rulesPopup.showModal();
+  }
+}
+
+if (document.readyState === "complete") {
+  openRulesPopup();
+} else {
+  window.addEventListener("load", openRulesPopup, { once: true });
+}
+
 
 function randomCharacter() {
   if (Math.random() < 0.4) return "?";
@@ -301,6 +314,7 @@ function getCookie(name) {
   return null;
 }
 
+
 function saveGameState() {
   const now = new Date();
 
@@ -318,6 +332,7 @@ function saveGameState() {
     outcome,
     lastGuess,
     lockedSegments,
+    revealedHints,
   };
 
   document.cookie =
@@ -327,6 +342,7 @@ function saveGameState() {
     midnight.toUTCString() +
     "; path=/; SameSite=Lax";
 }
+
 
 function loadGameState() {
   const saved = getCookie("jikan_game");
@@ -366,7 +382,25 @@ function loadGameState() {
         year: state.lockedSegments.year === true,
       };
     }
+
+    // Restore previously revealed hints.
+    if (Array.isArray(state.revealedHints)) {
+      const knownHints = [...hints, ...alternateHints];
+
+      revealedHints = state.revealedHints
+        .map((savedHint) =>
+          knownHints.find(
+            (hint) =>
+              hint.hint === savedHint?.hint &&
+              hint.tag === savedHint?.tag,
+          ),
+        )
+        .filter(Boolean)
+        .slice(0, Math.min(attempts, MAX_HINTS));
+    }
+
   } catch (error) {
+    console.warn("Could not restore saved game state:", error);
   }
 }
 
@@ -485,6 +519,11 @@ function getAvailableHints() {
     filteredAlternateIndex++;
   }
 
+  // Preserve hints that have already been revealed.
+  for (let i = 0; i < Math.min(attempts, revealedHints.length); i++) {
+    availableHints[i] = revealedHints[i];
+  }
+
   return availableHints;
 }
 
@@ -534,6 +573,12 @@ function renderHints() {
     console.error("Not enough hints in year.json to display 14 hints.");
     return;
   }
+
+  // Remember all currently revealed hints.
+  revealedHints = displayedHints.slice(
+    0,
+    Math.min(attempts, MAX_HINTS),
+  );
 
   for (let i = 0; i < MAX_HINTS; i++) {
     const hint = displayedHints[i];
@@ -1071,13 +1116,18 @@ form.addEventListener("submit", (event) => {
 
   updateStats();
 
-  if (score === 0) {
-    endGame();
+  // Check for victory before checking for zero score.
+  if (
+    lockedSegments.day &&
+    lockedSegments.month &&
+    lockedSegments.year
+  ) {
+    winGame();
     return;
   }
 
-  if (lockedSegments.day && lockedSegments.month && lockedSegments.year) {
-    winGame();
+  if (score === 0) {
+    endGame();
     return;
   }
 
