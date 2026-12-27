@@ -77,6 +77,10 @@ const symbols = [
   "⊙",
 ];
 
+window.addEventListener("load", () => {
+  rulesPopup.showModal();
+});
+
 function randomCharacter() {
   if (Math.random() < 0.4) return "?";
 
