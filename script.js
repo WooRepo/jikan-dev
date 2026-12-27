@@ -1,4 +1,3 @@
-
 const digits = document.querySelectorAll(".digit");
 const form = document.querySelector(".guess-form");
 const input = document.getElementById("guess");
@@ -59,7 +58,6 @@ let popupTimer = null;
 
 popupShareButton.hidden = false;
 
-
 const symbols = [
   "✦",
   "✧",
@@ -77,9 +75,6 @@ const symbols = [
   "⌘",
   "⊙",
 ];
-
-
-// Open rules automatically when the page loads.
 
 function openRulesPopup() {
   if (rulesPopup && !rulesPopup.open) {
@@ -197,7 +192,7 @@ const winningTiers = [
     messages: [
       ["Persistence pays off!", "You kept going and cracked the date!"],
       ["Determined!", "You stayed focused until the very end!"],
-      ["Good detective work!", "You followed the clues and solved it!"],
+      ["Good detective work!", "You followed the clues and solved the date!"],
       ["Victory!", "A challenge well conquered!"],
     ],
   },
@@ -383,7 +378,6 @@ function loadGameState() {
       };
     }
 
-    // Restore previously revealed hints.
     if (Array.isArray(state.revealedHints)) {
       const knownHints = [...hints, ...alternateHints];
 
@@ -519,7 +513,6 @@ function getAvailableHints() {
     filteredAlternateIndex++;
   }
 
-  // Preserve hints that have already been revealed.
   for (let i = 0; i < Math.min(attempts, revealedHints.length); i++) {
     availableHints[i] = revealedHints[i];
   }
@@ -574,16 +567,16 @@ function renderHints() {
     return;
   }
 
-  // Remember all currently revealed hints.
-  revealedHints = displayedHints.slice(
-    0,
-    Math.min(attempts, MAX_HINTS),
-  );
+  const revealedCount = gameOver
+    ? MAX_HINTS
+    : Math.min(attempts, MAX_HINTS);
+
+  revealedHints = displayedHints.slice(0, revealedCount);
 
   for (let i = 0; i < MAX_HINTS; i++) {
     const hint = displayedHints[i];
 
-    const unlocked = i < attempts;
+    const unlocked = gameOver || i < attempts;
 
     const row = document.createElement("div");
     row.className = "hint-row";
@@ -1029,7 +1022,6 @@ async function loadSecretDate() {
     updateStats();
     renderHints();
 
-
     if (gameOver || score <= 0) {
       gameOver = true;
 
@@ -1116,7 +1108,6 @@ form.addEventListener("submit", (event) => {
 
   updateStats();
 
-  // Check for victory before checking for zero score.
   if (
     lockedSegments.day &&
     lockedSegments.month &&
