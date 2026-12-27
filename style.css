@@ -58,7 +58,6 @@ h1 {
   transform: scaleX(-1);
 }
 
-/* Rules button */
 .rules-button {
   align-self: center;
   min-width: 120px;
@@ -82,7 +81,6 @@ h1 {
   flex-shrink: 0;
 }
 
-/* Date display */
 .number {
   display: flex;
   justify-content: center;
@@ -117,7 +115,6 @@ h1 {
   flex-shrink: 0;
 }
 
-/* Incorrect guess animation */
 .digit.wrong {
   animation: wrongShake 0.45s ease;
   background: #e53935;
@@ -142,7 +139,6 @@ h1 {
   }
 }
 
-/* Correctly guessed segments — yellow */
 .digit.correct {
   background: #f5d442 !important;
   color: black !important;
@@ -151,7 +147,6 @@ h1 {
   transition: none !important;
 }
 
-/* Full win — all digits green */
 .digit.winner {
   background: #2eaa62 !important;
   color: white !important;
@@ -160,7 +155,6 @@ h1 {
   transition: none !important;
 }
 
-/* Loss — all digits red */
 .digit.loser {
   background: #d93636 !important;
   color: white !important;
@@ -169,7 +163,6 @@ h1 {
   transition: none !important;
 }
 
-/* Stats */
 .stats {
   display: flex;
   justify-content: space-between;
@@ -188,7 +181,6 @@ h1 {
   font-weight: 700;
 }
 
-/* Guess form */
 .guess-form {
   text-align: left;
   width: 100%;
@@ -223,7 +215,6 @@ textarea {
   outline: none;
 }
 
-/* Buttons */
 button {
   font-family: "Source Serif 4", serif;
   font-size: clamp(15px, 4vw, 18px);
@@ -240,7 +231,6 @@ button:disabled {
   opacity: 0.6;
 }
 
-/* Feedback */
 .feedback {
   margin: 7px 0 0;
   font-size: clamp(16px, 4vw, 21px);
@@ -255,7 +245,6 @@ button:disabled {
   margin-top: 12px;
 }
 
-/* Hint section */
 .hint-section {
   width: 100%;
   margin: 10px auto 0;
@@ -278,7 +267,6 @@ button:disabled {
   flex-shrink: 0;
 }
 
-/* Hints container */
 .hint-list {
   width: 100%;
   flex: 1 1 0;
@@ -313,7 +301,6 @@ button:disabled {
   background: #111;
 }
 
-/* Individual hint rows */
 .hint-row {
   display: flex;
   align-items: center;
@@ -367,7 +354,6 @@ button:disabled {
   color: #2eaa62;
 }
 
-/* Popups */
 .tutorialPopup {
   width: min(90%, 380px);
   max-height: 85dvh;
@@ -396,7 +382,6 @@ button:disabled {
   margin-bottom: 20px;
 }
 
-/* Rules popup content */
 .rules-content {
   text-align: left;
 }
@@ -407,7 +392,6 @@ button:disabled {
   margin: 0 0 12px;
 }
 
-/* Popup buttons */
 .popup-buttons {
   display: flex;
   justify-content: center;
@@ -427,7 +411,6 @@ button:disabled {
   margin: 12px 0 0 !important;
 }
 
-/* Mobile layout */
 @media (max-width: 600px) {
   body {
     padding: 10px 12px;
@@ -483,7 +466,6 @@ button:disabled {
   }
 }
 
-/* Small phones */
 @media (max-width: 360px) {
   body {
     padding: 8px;
@@ -544,7 +526,6 @@ button:disabled {
   }
 }
 
-/* Short screens */
 @media (max-height: 700px) {
   h1 {
     font-size: clamp(65px, 17vw, 100px);
@@ -569,7 +550,6 @@ button:disabled {
   }
 }
 
-/* Larger screens */
 @media (min-width: 601px) {
   .game {
     max-width: 480px;
